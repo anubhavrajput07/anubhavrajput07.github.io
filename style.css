@@ -17,7 +17,7 @@
 :root {
   --primary: #3d5a75;   /* soft slate blue: headings, active menu          */
   --accent:  #3b6d96;   /* lake blue: links, menu hover                     */
-  --warm:    #c27a40;   /* sunset apricot: "2027" in the title             */
+  --warm:    #a35f28;   /* sunset amber: "2027", small labels (AA contrast)  */
   --warm-line: #dca577; /* soft apricot: underlines and thin accent lines   */
   --sky:     #9fbfd8;   /* evening sky: box borders                         */
   --pale:    #e8eff5;   /* pale mist: footer background                     */
@@ -46,6 +46,9 @@ body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so they do not rely on colour alone. */
+p a, li .what a, .policy-card a { text-decoration: underline; text-decoration-color: rgba(59, 109, 150, 0.45); text-underline-offset: 2px; }
+p a:hover, li .what a:hover { text-decoration-color: currentColor; }
 img { max-width: 100%; }
 sup { line-height: 0; font-size: 0.6em; }
 
@@ -306,7 +309,7 @@ tr.current td { background: #e7eef6; font-weight: 700; }
 
 #footer { margin-top: 1rem; background: var(--pale); color: #4a5d70; font-size: 0.9rem; border-top: 3px solid var(--sky); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding-top: 2.6rem; padding-bottom: 2rem; }
-#footer h4 { margin: 0 0 0.7rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+#footer h3 { margin: 0 0 0.7rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
 #footer ul { list-style: none; padding: 0; margin: 0; }
 #footer li { margin: 0.25rem 0; }
 #footer a { color: var(--accent); }

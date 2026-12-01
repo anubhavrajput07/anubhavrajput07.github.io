@@ -66,7 +66,7 @@ var SITE = {
     '<div class="container nav-bar">' +
       '<div class="title"><a href="index.html">WISE <span>2027</span></a></div>' +
       '<button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>' +
-      '<nav class="topnav">' + nav + "</nav>" +
+      '<nav class="topnav" aria-label="Main menu">' + nav + "</nav>" +
     "</div>";
   header.querySelector(".menu-toggle").onclick = function () { header.classList.toggle("open"); };
 
@@ -83,8 +83,8 @@ var SITE = {
       '<div><div class="footer-name">WISE 2027</div>' +
         "The 28th International Conference on Web Information Systems Engineering<br>" +
         "1&ndash;5 November 2027 &middot; Hangzhou, China</div>" +
-      "<div><h4>Quick Links</h4><ul>" + links + "</ul></div>" +
-      "<div><h4>Contact</h4><ul>" + contact +
+      "<div><h3>Quick Links</h3><ul>" + links + "</ul></div>" +
+      "<div><h3>Contact</h3><ul>" + contact +
         '<li><a href="https://www.wise-conferences.org/" target="_blank">WISE Society</a></li></ul></div>' +
     "</div>" +
     '<div class="container"><div class="footer-bottom"><span>&copy; WISE 2027 Organising Committee</span>' +
