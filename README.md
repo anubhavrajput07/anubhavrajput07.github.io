@@ -27,8 +27,10 @@ COCOON 2027 site and hosted on GitHub Pages. No build step: open `index.html` in
 - **Contact e-mail:** set `SITE.email` in `menu.js` and the Contact box in `index.html`.
 - **Committee member:** add `<li><span class="name">Name</span><span class="aff">Affiliation, Country</span></li>` in `committees.html`.
 - **Add a page:** copy `_template.html`, then add it to `menu.js`.
-- **Banner:** `images/banner.svg` is a placeholder drawing of West Lake. To use a photo, save it as
-  `images/banner.jpg` and change `banner.svg` to `banner.jpg` in `style.css`.
+- **Banner:** `images/banner.jpg` is "West Lake Panorama at Dusk" by Yinweichen
+  ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:West_Lake_Panorama_at_Dusk.jpg)),
+  licensed CC BY-SA 4.0. Keep the photo credit in the footer (`menu.js`) as long as this photo is used.
+  To change the photo, replace `images/banner.jpg` (about 1920 px wide) and update the credit.
 
 ## Publishing
 

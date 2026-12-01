@@ -87,7 +87,10 @@ var SITE = {
       "<div><h4>Contact</h4><ul>" + contact +
         '<li><a href="https://www.wise-conferences.org/" target="_blank">WISE Society</a></li></ul></div>' +
     "</div>" +
-    '<div class="container"><div class="footer-bottom">&copy; WISE 2027 Organising Committee</div></div>';
+    '<div class="container"><div class="footer-bottom"><span>&copy; WISE 2027 Organising Committee</span>' +
+      '<span>Banner photo: <a href="https://commons.wikimedia.org/wiki/File:West_Lake_Panorama_at_Dusk.jpg" target="_blank">' +
+      'West Lake Panorama at Dusk</a> by Yinweichen, ' +
+      '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a></span></div></div>';
 
   // ---- countdown (only on pages that have <div id="countdown">) ----
   var box = document.getElementById("countdown");

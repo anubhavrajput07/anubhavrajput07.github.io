@@ -129,19 +129,20 @@ sup { line-height: 0; font-size: 0.6em; }
   padding: 2.5rem 1.5rem;
   text-align: center;
   color: #fff;
-  background: #0e4d5a url("images/banner.svg") center 62% / cover no-repeat;   /* replace with a photo of Hangzhou if available */
+  background: #0e4d5a url("images/banner.jpg") center 58% / cover no-repeat;   /* inner pages: show the horizon */
 }
 .banner::before {                 /* dark layer so white text is readable */
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(6, 38, 46, 0.45);
+  background: rgba(6, 38, 46, 0.38);
 }
 .banner > * { position: relative; }
+.banner h1, .banner p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
 .banner h1 { margin: 0; font-size: 2.1rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* Home page banner (taller) */
-.banner.big { min-height: 480px; background-position: center bottom; }
+.banner.big { min-height: 480px; background-position: center 45%; }
 .banner.big .kicker { margin: 0 0 0.6rem; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.2em; }
 .banner.big h1 { max-width: 900px; font-size: 3rem; line-height: 1.2; letter-spacing: 0; text-transform: none; }
 .banner .divider { width: 90px; height: 3px; margin: 1.6rem auto; background: #fff; border: 0; }
@@ -304,8 +305,10 @@ tr.current td { background: #e6f2f4; font-weight: 700; }
 #footer li { margin: 0.25rem 0; }
 #footer a { color: #fff; }
 #footer .footer-name { margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 700; color: #fff; }
-.footer-bottom { padding: 1rem 0 1.3rem; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.8rem; color: #a9c6cc; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.5rem; padding: 1rem 0 1.3rem; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.8rem; color: #a9c6cc; }
 
+
+.footer-bottom a { color: #cfe3e6; }
 
 /* ---------- Narrow screens ---------- */
 
