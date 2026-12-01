@@ -4,7 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WISE 2027 | Call for Papers</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <meta name="description" content="Call for research papers for WISE 2027, the 28th International Conference on Web Information Systems Engineering, 1–5 November 2027, Hangzhou, China.">
+  <link rel="canonical" href="https://wise2027.github.io/call-for-papers.html">
+  <!-- Preview when the link is shared (WeChat, e-mail, social media) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WISE 2027">
+  <meta property="og:title" content="WISE 2027 | Call for Papers">
+  <meta property="og:description" content="Call for research papers for WISE 2027, the 28th International Conference on Web Information Systems Engineering, 1–5 November 2027, Hangzhou, China.">
+  <meta property="og:url" content="https://wise2027.github.io/call-for-papers.html">
+  <meta property="og:image" content="https://wise2027.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3d5a75">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -36,20 +49,12 @@
     <section id="overview">
       <h2>WISE 2027 Call for Research Papers</h2>
       <p>WISE 2027 invites original and high-quality research papers that address important research problems related to the Web as a platform connecting people, machines and systems. Contributions with the potential for positive societal impact are particularly welcome.</p>
+      <p><a class="btn dark" href="download/WISE2027-CFP.pdf" download>Download CFP (PDF, one page)</a></p>
     </section>
-
-    <!-- Same dates as on index.html — update both.
-         Extended deadline: <span class="when"><del>1 March 2027</del> 8 March 2027</span>
-         class="key" gives the item an apricot dot. -->
     <section id="dates">
       <h2>Important Dates</h2>
-      <ul class="timeline">
-        <li><span class="when">To be announced</span><span class="what">Abstract submission deadline</span></li>
-        <li><span class="when">To be announced</span><span class="what">Paper submission deadline</span></li>
-        <li><span class="when">To be announced</span><span class="what">Notification of acceptance</span></li>
-        <li><span class="when">To be announced</span><span class="what">Camera-ready version</span></li>
-        <li class="key"><span class="when">1&ndash;5 November 2027</span><span class="what">Conference in Hangzhou</span></li>
-      </ul>
+      <ul class="timeline" data-dates></ul>   <!-- filled from SITE.dates in menu.js -->
+      <p class="note-small" data-dates-note hidden></p>
     </section>
 
     <section id="topics">
@@ -135,7 +140,7 @@
 </main>
 
 <footer id="footer"></footer>
-<script src="menu.js?v=6"></script>
+<script src="menu.js?v=7"></script>
 <script>
   // Highlight the contents-list link of the section being read.
   (function () {

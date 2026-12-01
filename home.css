@@ -99,7 +99,6 @@ body.home #header:not(.solid) .title span { color: #f3d2b0; }
 
 /* News + dates side by side (timeline styles are in style.css) */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-.note-small { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
 
 /* Topic tags: styles in style.css */
 .band .tags { margin: 1.4rem 0 1.8rem; }

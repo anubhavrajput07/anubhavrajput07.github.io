@@ -171,6 +171,8 @@ sup { line-height: 0; font-size: 0.6em; }
 .btn:hover { background: rgba(255, 255, 255, 0.22); text-decoration: none; }
 .btn.dark { border-color: var(--primary); color: var(--primary); }
 .btn.dark:hover { background: var(--primary); color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+p .btn { text-decoration: none; }
 
 
 /* ---------- Home page: main column + sidebar (WISE layout) ---------- */
@@ -271,6 +273,8 @@ li { margin: 0.2rem 0; }
 
 .page { max-width: 900px; margin: 0 auto; padding: 2.8rem 24px 3.5rem; }
 .section { margin-bottom: 2.6rem; }
+.page-body > section { margin-bottom: 2.6rem; }
+.page-body > section:last-child { margin-bottom: 0; }
 .section:last-child { margin-bottom: 0; }
 
 /* Plain list of people: <li>Name (Affiliation, Country)</li> */
@@ -487,6 +491,8 @@ tr.current td { background: #e7eef6; font-weight: 700; }
 .timeline li.key::before { background: var(--warm-line); border-color: var(--warm-line); }
 .timeline .when { display: block; font-weight: 700; color: var(--primary); }
 .timeline .what { display: block; color: var(--text); }
+.timeline del { font-weight: 400; color: var(--muted); }
+.note-small { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
 
 /* Policy cards */
 .policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }

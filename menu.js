@@ -12,16 +12,21 @@ var MENU = [
 
   { label: "Authors", items: [
     { label: "Call for Papers",       url: "call-for-papers.html",  show: true  }
-    // Later, e.g.: { label: "Accepted Papers", url: "accepted-papers.html", show: false }
   ]},
 
-  // Later, e.g.:
-  // { label: "Attend", items: [
-  //   { label: "Registration", url: "registration.html", show: false }
-  // ]},
+  { label: "Program", items: [
+    { label: "Keynote Speakers",      url: "keynotes.html",         show: false },
+    { label: "Conference Program",    url: "program.html",          show: false }
+  ]},
+
+  { label: "Attend", items: [
+    { label: "Registration",          url: "registration.html",     show: false },
+    { label: "Venue & Travel",        url: "venue.html",            show: false }
+  ]},
 
   { label: "Organisation", items: [
-    { label: "Organising Committee",  url: "committees.html",       show: true  }
+    { label: "Organising Committee",  url: "committees.html",       show: true  },
+    { label: "Sponsors",              url: "sponsors.html",         show: false }
   ]}
 ];
 
@@ -30,7 +35,24 @@ var SITE = {
   email: "",
   // Conference start and end, in Hangzhou time (+08:00), used by the countdown on the home page.
   start: "2027-11-01T09:00:00+08:00",
-  end:   "2027-11-05T18:00:00+08:00"
+  end:   "2027-11-05T18:00:00+08:00",
+
+  // IMPORTANT DATES — the ONLY place to edit them. They appear on the home page,
+  // the Call for Papers page and the printable CFP (cfp-print.html).
+  //   when: ""                      -> shown as "To be announced"
+  //   when: "1 March 2027"          -> the date
+  //   was:  "22 February 2027"      -> optional: old date shown crossed out (extended deadline)
+  //   card: true                    -> also shown in the "Paper Submission" card at the top of the home page
+  //   key:  true                    -> apricot dot in the timeline
+  dates: [
+    { what: "Abstract submission deadline", when: "" },
+    { what: "Paper submission deadline",    when: "", card: true },
+    { what: "Notification of acceptance",   when: "" },
+    { what: "Camera-ready version",         when: "" },
+    { what: "Conference in Hangzhou",       when: "1&ndash;5 November 2027", key: true }
+  ],
+  // Optional line under the dates, e.g. "All deadlines are 23:59 AoE (Anywhere on Earth)." Leave "" for none.
+  datesNote: ""
 };
 
 
@@ -62,6 +84,7 @@ var SITE = {
   });
 
   var header = document.getElementById("header");
+  if (header) {
   header.innerHTML =
     '<div class="container nav-bar">' +
       '<div class="title"><a href="index.html">WISE <span>2027</span></a></div>' +
@@ -69,6 +92,7 @@ var SITE = {
       '<nav class="topnav" aria-label="Main menu">' + nav + "</nav>" +
     "</div>";
   header.querySelector(".menu-toggle").onclick = function () { header.classList.toggle("open"); };
+  }
 
   // ---- footer ----
   var links = shown.map(function (item) {
@@ -78,7 +102,8 @@ var SITE = {
     ? '<li><a href="mailto:' + SITE.email + '">' + SITE.email + "</a></li>"
     : "<li>To be announced</li>";
 
-  document.getElementById("footer").innerHTML =
+  var footer = document.getElementById("footer");
+  if (footer) footer.innerHTML =
     '<div class="container footer-grid">' +
       '<div><div class="footer-name">WISE 2027</div>' +
         "The 28th International Conference on Web Information Systems Engineering<br>" +
@@ -91,6 +116,28 @@ var SITE = {
       '<span>Banner photo: <a href="https://commons.wikimedia.org/wiki/File:West_Lake_Panorama_at_Dusk.jpg" target="_blank">' +
       'West Lake Panorama at Dusk</a> by Yinweichen, ' +
       '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a></span></div></div>';
+
+  // ---- important dates: <ul class="timeline" data-dates></ul>, <span data-deadline></span>, <p data-dates-note></p> ----
+  var tba = "To be announced";
+  var whenHtml = function (d) {
+    if (!d.when) return tba;
+    return d.was ? "<del>" + d.was + "</del> " + d.when : d.when;
+  };
+  var lists = document.querySelectorAll("[data-dates]");
+  for (var i = 0; i < lists.length; i++) {
+    lists[i].innerHTML = SITE.dates.map(function (d) {
+      return "<li" + (d.key ? ' class="key"' : "") + '><span class="when">' + whenHtml(d) +
+             '</span><span class="what">' + d.what + "</span></li>";
+    }).join("");
+  }
+  var cardDate = SITE.dates.filter(function (d) { return d.card; })[0];
+  var cards = document.querySelectorAll("[data-deadline]");
+  for (var j = 0; j < cards.length; j++) cards[j].innerHTML = cardDate ? whenHtml(cardDate) : tba;
+  var notes = document.querySelectorAll("[data-dates-note]");
+  for (var k = 0; k < notes.length; k++) {
+    notes[k].innerHTML = SITE.datesNote;
+    notes[k].hidden = !SITE.datesNote;
+  }
 
   // ---- countdown (only on pages that have <div id="countdown">) ----
   var box = document.getElementById("countdown");

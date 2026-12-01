@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WISE 2027 | Call for Papers (printable)</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- ==============================================================
+       PRINTABLE ONE-PAGE CALL FOR PAPERS (A4)
+       - Dates come from SITE.dates in menu.js, like the rest of the site.
+       - Open this page in a browser and print to PDF, or run
+         tools/make-cfp-pdf.js to regenerate download/WISE2027-CFP.pdf.
+       ============================================================== -->
+  <style>
+    @font-face { font-family: "Lato"; font-weight: 400; src: url("fonts/lato-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Lato"; font-weight: 700; src: url("fonts/lato-700-normal.woff2") format("woff2"); }
+    @page { size: A4; margin: 0; }
+    :root { --primary: #3d5a75; --accent: #3b6d96; --warm: #a35f28; --line: #dfe6ee; --mist: #f4f7fa; --muted: #5f6673; }
+    * { box-sizing: border-box; }
+    html { background: #e9edf2; }
+    body { margin: 0; font-family: Lato, Helvetica, Arial, sans-serif; color: #222; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+    @media screen { .sheet { margin: 24px auto; box-shadow: 0 4px 24px rgba(0,0,0,.12); } }
+    header { position: relative; padding: 13mm 14mm 10mm; color: #fff; background: #3d5a75 url("images/banner.jpg") 72% 55% / cover no-repeat; }
+    header::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,35,55,.8), rgba(20,35,55,.45) 65%, rgba(20,35,55,.15)); }
+    header > * { position: relative; }
+    .kicker { display: inline-block; padding: 1.2mm 3mm; border: 1px solid rgba(255,255,255,.6); font-size: 8.5pt; font-weight: 700; letter-spacing: .18em; }
+    h1 { margin: 1.5mm 0 0; font-size: 23pt; line-height: 1.15; }
+    h1 span { color: #f3d2b0; }
+    .meta { margin-top: 3mm; font-size: 12.5pt; }
+    .cfp { display: block; margin-top: 5mm; font-size: 13pt; font-weight: 700; letter-spacing: .22em; color: #f3d2b0; }
+    main { flex: 1; display: grid; grid-template-columns: 1fr 62mm; gap: 8mm; padding: 8mm 14mm 0; }
+    h2 { margin: 0 0 2.5mm; font-size: 12pt; color: var(--primary); }
+    h2::after { content: ""; display: block; width: 10mm; height: 2px; margin-top: 1.5mm; background: #dca577; }
+    p { margin: 0 0 3mm; font-size: 9.6pt; line-height: 1.5; }
+    .topics { columns: 2; column-gap: 6mm; margin: 0 0 5mm; padding: 0; list-style: none; }
+    .topics li { position: relative; break-inside: avoid; padding: 0 0 1.2mm 3.2mm; font-size: 8.6pt; line-height: 1.35; }
+    .topics li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: #9fbfd8; }
+    .policies { font-size: 8.6pt; color: var(--muted); line-height: 1.5; }
+    aside { display: flex; flex-direction: column; gap: 5mm; }
+    .box { padding: 4mm 4.5mm; background: var(--mist); border-top: 2px solid #9fbfd8; }
+    .dates { list-style: none; margin: 0; padding: 0; }
+    .dates li { padding: 1.6mm 0; border-bottom: 1px solid var(--line); font-size: 8.8pt; }
+    .dates li:last-child { border-bottom: 0; }
+    .dates .when { display: block; font-weight: 700; color: var(--primary); }
+    .dates del { font-weight: 400; color: var(--muted); }
+    .note { margin: 2mm 0 0; font-size: 8pt; color: var(--muted); }
+    h3 { margin: 2.5mm 0 1mm; font-size: 7.8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+    h3:first-of-type { margin-top: 0; }
+    .person { margin: 0 0 1mm; font-size: 8.4pt; line-height: 1.35; }
+    footer { display: flex; justify-content: space-between; align-items: center; margin: 6mm 14mm 0; padding: 4mm 0 7mm; border-top: 1px solid var(--line); font-size: 8.6pt; color: var(--muted); }
+    footer b { color: var(--primary); font-size: 10.5pt; }
+    footer .credit { font-size: 6.8pt; }
+  </style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <span class="kicker">WISE 2027 &middot; 28TH EDITION</span>
+    <span class="cfp">CALL FOR PAPERS</span>
+    <h1>International Conference on<br><span>Web Information Systems</span> Engineering</h1>
+    <div class="meta">1&ndash;5 November 2027 &middot; Hangzhou, China</div>
+  </header>
+
+  <main>
+    <div>
+      <h2>Call for Research Papers</h2>
+      <p>WISE 2027 invites original and high-quality research papers that address important research problems related to the Web as a platform connecting people, machines and systems. Contributions with the potential for positive societal impact are particularly welcome.</p>
+      <h2>Topics of Interest</h2>
+      <p>Topics include (but are not limited to):</p>
+      <ul class="topics">
+        <li>AI and Web Analytics</li>
+        <li>Clickstream Analytics</li>
+        <li>Crowdsourcing</li>
+        <li>Data Science and AI technology</li>
+        <li>Deep/Hidden Web</li>
+        <li>E-learning</li>
+        <li>Graph data management, RDF, social networks</li>
+        <li>Human Factors and Social Issues</li>
+        <li>Knowledge extraction and management</li>
+        <li>Linked Open Data</li>
+        <li>LLM Web-based applications</li>
+        <li>Machine/Deep Learning for the Web</li>
+        <li>Rich Web UI and HCI</li>
+        <li>Semantic Web and Ontology</li>
+        <li>Social Web Models and Analysis</li>
+        <li>Web advertising and community analysis</li>
+        <li>Web computing</li>
+        <li>Web Mining</li>
+        <li>Web Agents and Web Intelligence</li>
+        <li>Web Mobile Applications</li>
+        <li>Web Big Data Techniques and Mining</li>
+        <li>Web Data Models</li>
+        <li>Web information quality and fusion</li>
+        <li>Web Information Retrieval and Text Analytics</li>
+        <li>Web Information Systems</li>
+        <li>Web Metrics and Performance</li>
+        <li>Web Warehousing</li>
+        <li>Web Security and Trust Management</li>
+        <li>Web service management</li>
+        <li>Web Tools and Visualization</li>
+        <li>Web-based Applications (e.g., Auction and Negotiation, e-Commerce, e-Government, e-Learning, etc.)</li>
+        <li>Web-based Business Processes and Web Services</li>
+        <li>Web-scale Distributed and Cloud Computing</li>
+        <li>XML and semi-structured data</li>
+      </ul>
+      <h2>Policies</h2>
+      <p class="policies">Dual Submission &middot; Changes of Title / Abstract / Authorship &middot; Double-Blind Review &middot; Reviewing Criteria &middot; Requirements &middot; Plagiarism and Self-Plagiarism. Full text on the conference website.</p>
+    </div>
+
+    <aside>
+      <div class="box">
+        <h2>Important Dates</h2>
+        <ul class="dates" data-dates></ul>   <!-- filled from SITE.dates in menu.js -->
+        <p class="note" data-dates-note hidden></p>
+      </div>
+      <div class="box">
+        <h2>Organisers</h2>
+      <h3>Honorary General Chairs</h3>
+      <p class="person"><b>Yunliang Jiang</b>, Zhejiang Normal University, China</p>
+      <p class="person"><b>Yannis Manolopoulos</b>, University of York, Europe Campus, Greece</p>
+      <h3>General Co-Chairs</h3>
+      <p class="person"><b>Richard Chbeir</b>, Univ. Pau &amp; Pays Adour, France</p>
+      <p class="person"><b>Zhonglong Zheng</b>, Zhejiang Normal University, China</p>
+      <h3>Program Committee Co-Chairs</h3>
+      <p class="person"><b>Jiajie Xu</b>, Suzhou University, China</p>
+      <p class="person"><b>Mahmoud Barhamgi</b>, Qatar University, Qatar</p>
+      <p class="person"><b>Hua Wang</b>, Victoria University, Australia</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div><b>wise2027.github.io</b><br>Submission details, full policies and updates</div>
+    <div class="credit">Photo: West Lake Panorama at Dusk by Yinweichen, CC BY-SA 4.0</div>
+  </footer>
+
+</div>
+<script src="menu.js?v=7"></script>
+</body>
+</html>
