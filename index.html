@@ -1,245 +1,703 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WISE 2027 | The 28th International Conference on Web Information Systems Engineering</title>
-  <meta name="description" content="WISE 2027, the 28th International Conference on Web Information Systems Engineering, 1–5 November 2027, Hangzhou, China.">
-  <link rel="canonical" href="https://wise2027.github.io/">
-  <!-- Preview when the link is shared (WeChat, e-mail, social media) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="WISE 2027">
-  <meta property="og:title" content="WISE 2027 | The 28th International Conference on Web Information Systems Engineering">
-  <meta property="og:description" content="WISE 2027, the 28th International Conference on Web Information Systems Engineering, 1–5 November 2027, Hangzhou, China.">
-  <meta property="og:url" content="https://wise2027.github.io/">
-  <meta property="og:image" content="https://wise2027.github.io/images/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#3d5a75">
-  <!-- Event details for search engines -->
-  <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Event",
-    "name": "WISE 2027: The 28th International Conference on Web Information Systems Engineering",
-    "startDate": "2027-11-01",
-    "endDate": "2027-11-05",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "location": {
-      "@type": "Place",
-      "name": "Hangzhou, China",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Hangzhou",
-        "addressRegion": "Zhejiang",
-        "addressCountry": "CN"
-      }
-    },
-    "image": [
-      "https://wise2027.github.io/images/og-image.jpg"
-    ],
-    "description": "WISE is a leading international forum for research on Web technologies, methodologies and applications.",
-    "url": "https://wise2027.github.io/",
-    "organizer": {
-      "@type": "Organization",
-      "name": "WISE Society",
-      "url": "https://www.wise-conferences.org/"
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ferry - Play the PC Games You Already Own on Your iPhone</title>
+<meta name="description" content="ferry lets you play the PC games you already own on your iPhone natively, offline, with no streaming required. Open-source, pre-alpha, testers wanted. Download ferry from GitHub.">
+<meta name="keywords" content="gaming, godot, ios, iphone, love2d, open-source, renpy, rust, sideloading, steam-library, play pc games on iphone, native ios gaming, offline game port">
+<meta name="author" content="ferry">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="canonical" href="https://github.com/anubhavrajput07/ferry">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ferry - Play the PC Games You Already Own on Your iPhone">
+<meta property="og:description" content="Native, offline iPhone gaming from your existing PC game library. No streaming. Pre-alpha, testers wanted.">
+<meta property="og:url" content="https://github.com/anubhavrajput07/ferry">
+<meta property="og:site_name" content="ferry">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ferry - Play the PC Games You Already Own on Your iPhone">
+<meta name="twitter:description" content="Native, offline iPhone gaming from your existing PC game library. No streaming. Pre-alpha, testers wanted.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    color: #24262e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
-  </script>
-  <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="home.css?v=7">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 32px 20px 64px 20px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #6c5ce7 0%, #00b894 100%);
+    border-radius: 18px;
+    padding: 44px 32px 40px 32px;
+    color: #ffffff;
+    box-shadow: 0 14px 34px rgba(108, 92, 231, 0.28);
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: 1.06rem;
+    margin: 0 auto 26px auto;
+    max-width: 620px;
+    color: #f2f0ff;
+  }
+  .btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #5a48d6;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 15px 34px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  }
+  .btn-outline {
+    display: inline-block;
+    background: #6c5ce7;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 15px 34px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(108, 92, 231, 0.45);
+  }
+  h2 {
+    font-size: 1.42rem;
+    margin: 44px 0 14px 0;
+    color: #1b1c24;
+    font-weight: 750;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px 0;
+    color: #33354a;
+    font-weight: 700;
+  }
+  p { margin: 0 0 15px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 16px rgba(28, 30, 45, 0.07);
+    margin-bottom: 20px;
+  }
+  .callout {
+    background: #eef9f5;
+    border-left: 5px solid #00b894;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+  .callout strong { color: #0a7f68; }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 48px;
+    margin-bottom: 20px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    background: #6c5ce7;
+    color: #ffffff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .grid .card { margin-bottom: 0; }
+  .grid h3 { margin-top: 0; }
+  .tag {
+    display: inline-block;
+    background: #eae8fb;
+    color: #5a48d6;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 0 6px 8px 0;
+  }
+  .center { text-align: center; }
+  code {
+    background: #eef0f5;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #4a4d63;
+  }
+  footer {
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e4ec;
+    font-size: 0.92rem;
+    color: #6a6d80;
+    text-align: center;
+  }
+  a.inline { color: #5a48d6; font-weight: 600; text-decoration: none; }
+  a.inline:hover { text-decoration: underline; }
+  @media (max-width: 560px) {
+    h1 { font-size: 1.62rem; }
+    header.hero { padding: 32px 20px 30px 20px; }
+    .wrap { padding: 20px 14px 48px 14px; }
+    body { font-size: 16px; }
+  }
+</style>
 </head>
-<body class="home">
+<body>
+<div class="wrap">
 
-<header id="header"></header>   <!-- menu comes from menu.js -->
+<header class="hero">
+  <h1>🎮 ferry - Play Your PC Games on iPhone</h1>
+  <p>ferry brings the games you already own to your iPhone. Natively, offline, with no streaming, no lag, and no second purchase. It is open-source and built for everyday gamers, not developers.</p>
+  <a class="btn" href="https://github.com/anubhavrajput07/ferry">Visit this link to download the application</a>
+</header>
 
-<main>
+<h2>✨ What Is ferry?</h2>
+<p>ferry is a free, open-source application that helps you take games you already own on your computer and play them on your iPhone. There is no streaming, which means the game runs on the phone itself. There is no queue, no monthly fee, and no remote server sitting between you and your game.</p>
+<p>Most people assume that moving a PC game to a phone requires a complicated engineering project. ferry removes that barrier. You point it at the games you already have, and it handles the heavy lifting of preparing them for iPhone hardware. The result is your own library, on your own device, working offline — on a plane, on a train, or in a room with terrible Wi-Fi.</p>
+<p>ferry is currently in pre-alpha. That means it is early, it is changing quickly, and the developers are actively looking for testers who want to help shape where it goes next. If you enjoy trying new tools before everyone else and telling the team what works and what breaks, this is exactly the right moment to get involved.</p>
 
-<!-- ==================== HERO ==================== -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-text">
-      <p class="edition">The 28<sup>th</sup> edition &middot; WISE 2027</p>
-      <h1>International Conference on <span class="accent">Web Information Systems</span> Engineering</h1>
-      <p class="meta">1&ndash;5 November 2027 &middot; Hangzhou, China</p>
-      <div class="actions">
-        <a class="btn solid" href="call-for-papers.html">Call for Papers</a>
-        <a class="btn" href="#dates">Important Dates</a>
-      </div>
-    </div>
+<h2>🚀 Key Features</h2>
+<div class="grid">
+  <div class="card">
+    <h3>📴 Fully Offline</h3>
+    <p>Once your game is set up, it runs on the iPhone itself. No internet connection required after setup, so flights, commutes, and dead zones stop being a problem.</p>
   </div>
-</section>
-
-<!-- ==================== KEY FACTS ==================== -->
-<div class="container">
-  <div class="facts">
-    <div class="fact">
-      <span class="label">When</span>
-      <span class="value">1&ndash;5 November 2027</span>
-      <span class="sub">Monday to Friday</span>
-    </div>
-    <div class="fact">
-      <span class="label">Where</span>
-      <span class="value">Hangzhou, China</span>
-      <span class="sub">Venue to be announced</span>
-    </div>
-    <div class="fact">
-      <span class="label">Paper Submission</span>
-      <span class="value" data-deadline>To be announced</span>
-      <span class="sub"><a href="call-for-papers.html">See the Call for Papers</a></span>
-    </div>
-    <div class="fact">
-      <span class="label">Countdown</span>
-      <div id="countdown" class="countdown"></div>
-    </div>
+  <div class="card">
+    <h3>💸 No Extra Purchases</h3>
+    <p>ferry works with the games you already own. You are not buying a second copy or subscribing to a service to access your own library.</p>
+  </div>
+  <div class="card">
+    <h3>⚡ Native Performance</h3>
+    <p>Because nothing is being streamed, there is no video compression, no input delay from a distant server, and no dropped frames caused by your router.</p>
+  </div>
+  <div class="card">
+    <h3>🧩 Engine Awareness</h3>
+    <p>ferry understands popular game engines like Godot, LÖVE (Love2D), and Ren'Py, plus projects written in Rust, which covers a large slice of indie games.</p>
+  </div>
+  <div class="card">
+    <h3>🔓 Open Source</h3>
+    <p>The entire project is publicly available. Anyone can read the code, report a bug, suggest a feature, or contribute a fix.</p>
+  </div>
+  <div class="card">
+    <h3>📱 Built for iPhone</h3>
+    <p>ferry is designed with iPhone screens and touch controls in mind, not as a desktop tool with a phone mode bolted on afterwards.</p>
   </div>
 </div>
 
-<!-- ==================== WELCOME ==================== -->
-<section class="band">
-  <div class="container welcome">
-    <div>
-      <p class="eyebrow">Welcome</p>
-      <h2>Welcome to WISE 2027</h2>
-      <p>The International Conference on Web Information Systems Engineering (<strong>WISE</strong>) is a leading international forum for research on Web technologies, methodologies and applications. It brings together scholars, researchers, professionals and industry practitioners to share their latest innovations and findings.</p>
-      <p><strong>WISE 2027</strong>, the 28<sup>th</sup> edition of the conference, will be held in <strong>Hangzhou, China</strong>, from <strong>1 to 5 November 2027</strong>. More information will be published on this website soon.</p>
-      <p>More information about the WISE conference series is available on the <a href="https://www.wise-conferences.org/" target="_blank">WISE Society website</a>.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><strong>28<sup>th</sup></strong><span>edition of WISE</span></div>
-      <div class="stat"><strong>2000</strong><span>first held in Hong Kong</span></div>
-      <div class="stat"><strong>27</strong><span>previous editions</span></div>
-      <div class="stat"><strong>16</strong><span>host countries</span></div>
-    </div>
+<h2>🎯 Which Games Work Best?</h2>
+<p>ferry focuses on games built with engines that are friendly to portable hardware. These are the categories the project targets most actively:</p>
+<ul>
+  <li><strong>Godot games</strong> — a very common engine for indie titles, and one of the strongest paths through ferry.</li>
+  <li><strong>LÖVE / Love2D games</strong> — lightweight 2D games that fit beautifully on a phone screen.</li>
+  <li><strong>Ren'Py visual novels</strong> — story-driven games where touch input is a natural fit.</li>
+  <li><strong>Rust-based games</strong> — smaller compiled projects that benefit from tight, efficient code.</li>
+</ul>
+<p>Games with enormous 3D worlds, heavy competitive multiplayer, or aggressive anti-cheat are not the target here. ferry is at its best with single-player experiences, 2D games, narrative titles, and anything that plays well in short sessions on a small screen.</p>
+
+<h2>🖥️ What You Need Before You Start</h2>
+<div class="card">
+  <ul>
+    <li>A Windows computer (Windows 10 or Windows 11) to download and prepare things on.</li>
+    <li>An iPhone running a reasonably current version of iOS.</li>
+    <li>A USB cable to connect the iPhone to your computer.</li>
+    <li>The game files for a game you already own, in a folder on your computer.</li>
+    <li>About 20 minutes of free time for your first run-through.</li>
+  </ul>
+</div>
+<p>You do not need programming experience. You do not need to understand what a compiler is. If you can copy a folder and follow on-screen prompts, you can use ferry.</p>
+
+<h2>📥 Download and Setup</h2>
+<div class="callout">
+  <p><strong>Download link:</strong> <a class="inline" href="https://github.com/anubhavrajput07/ferry">https://github.com/anubhavrajput07/ferry</a></p>
+  <p>Visit this link to download the application.</p>
+</div>
+<p>The link above takes you to the official ferry page on GitHub, which is where the project is published and where every download lives. GitHub is a website used by software teams to share their work publicly. You do not need an account to download anything, and you will not be asked for payment details.</p>
+
+<h3>Step-by-Step: Getting ferry on Your Windows PC</h3>
+<ol class="steps">
+  <li><strong>Open your web browser.</strong> Chrome, Edge, or Firefox all work. Type or paste the ferry link into the address bar and press Enter.</li>
+  <li><strong>Read the project page.</strong> The main page explains what ferry does and lists the latest updates. Take a moment to skim the most recent notes so you know what has changed.</li>
+  <li><strong>Find the download area.</strong> Look for the section on the page dedicated to releases or downloads. This is where the current build is published for testers.</li>
+  <li><strong>Download the latest build.</strong> Save it somewhere you can find again, such as your Downloads folder or your Desktop. Avoid saving it deep inside a folder inside a folder — it makes the next step harder.</li>
+  <li><strong>Deal with Windows SmartScreen.</strong> Because ferry is new and open-source, Windows may show a blue "Windows protected your PC" box. Click <em>More info</em>, then <em>Run anyway</em>. This appears for many small independent projects and does not mean something is wrong.</li>
+  <li><strong>Follow the on-screen prompts.</strong> ferry will guide you through the rest. Read each screen rather than clicking through quickly — the first run asks a few questions about where your games live.</li>
+  <li><strong>Point ferry at a game.</strong> Choose the folder for one game you own, ideally a small one from the engine list above. Start small for your first attempt; a 2D game will succeed faster than a giant 3D title.</li>
+  <li><strong>Connect your iPhone.</strong> Plug the phone into the computer with a USB cable. If your phone asks whether to trust the computer, tap Trust and enter your passcode.</li>
+  <li><strong>Send the game across.</strong> Let ferry finish preparing and transferring. Keep the phone connected and the screen awake until it reports that it is done.</li>
+  <li><strong>Play.</strong> Disconnect the cable, open the game on your iPhone, and turn off Wi-Fi on purpose to prove to yourself that it really runs offline.</li>
+</ol>
+
+<h2>🧠 How It Works, In Plain English</h2>
+<p>Your computer is much more powerful than your phone, but modern iPhones are far more capable than most people realise. The gap between them is mostly a software problem, not a hardware one. ferry bridges that gap.</p>
+<p>When you select a game, ferry looks at how that game was built. It recognises the engine, gathers the pieces the game needs to run, and repackages them into a form your iPhone understands. It then sends that package over the USB cable to your phone. Once the package is on the phone, the game runs there — locally, on the phone's own processor and graphics hardware.</p>
+<p>That is the whole trick, and it is why there is no streaming involved. Nothing is being rendered on a server and piped to your screen. The phone is doing the real work, which is why it keeps working when your Wi-Fi does not.</p>
+
+<h2>🔧 Troubleshooting the Basics</h2>
+<div class="card">
+  <h3>The download will not start</h3>
+  <p>Try a different browser, or temporarily disable any download blocker or ad-blocking extension. Corporate and school networks sometimes block file downloads too — a home connection usually resolves it.</p>
+</div>
+<div class="card">
+  <h3>Windows will not let me open it</h3>
+  <p>Right-click the downloaded file, choose Properties, and look for an Unblock checkbox at the bottom. Tick it, click Apply, and try again. You can also run it as administrator.</p>
+</div>
+<div class="card">
+  <h3>My iPhone is not detected</h3>
+  <p>Try a different USB cable — many cables are charge-only and carry no data. Unlock your phone before plugging it in, and make sure you tap Trust when the prompt appears.</p>
+</div>
+<div class="card">
+  <h3>My game is not recognised</h3>
+  <p>Start with a game built in Godot, LÖVE, or Ren'Py. Games with unusual custom engines may not be supported yet. Report the game name on the project page — that kind of feedback is exactly what pre-alpha testers are for.</p>
+</div>
+<div class="card">
+  <h3>The game opens but runs slowly</h3>
+  <p>Close other apps on your iPhone, restart the phone, and try again. Very large or very new 3D games will struggle on early builds; smaller 2D titles will feel much smoother.</p>
+</div>
+
+<h2>🤝 Testers Wanted</h2>
+<p>ferry is in pre-alpha, which means the team is still building the foundation. This is the stage where testers matter most. Every bug report about a game that did not load, a screen that looked wrong, or a step that confused you directly improves the next build.</p>
+<p>You do not need to write code to help. Useful contributions include:</p>
+<ul>
+  <li>Trying a game and reporting whether it launched.</li>
+  <li>Describing exactly where you got stuck, in your own words.</li>
+  <li>Telling the team what your iPhone model is and what happened.</li>
+  <li>Suggesting which games you would most like to see working.</li>
+</ul>
+<p>If you can write code, the project is open-source and welcomes fixes, engine support, and documentation improvements. Everything happens on the same page where you downloaded the app.</p>
+
+<h2>❓ Frequently Asked Questions</h2>
+<div class="card">
+  <h3>Is ferry free?</h3>
+  <p>Yes. It is open-source software and free to download and use.</p>
+</div>
+<div class="card">
+  <h3>Do I need to buy a server or a subscription?</h3>
+  <p>No. There is no server involved and no subscription. Your games run on your own phone.</p>
+</div>
+<div class="card">
+  <h3>Does it work with any PC game?</h3>
+  <p>Not yet. ferry works best with games built in Godot, LÖVE, Ren'Py, and Rust-based projects. Support grows over time as testers report what they are trying to run.</p>
+</div>
+<div class="card">
+  <h3>Is my game library uploaded anywhere?</h3>
+  <p>No. The transfer happens over the cable between your computer and your phone. Nothing is sent to a third-party service.</p>
+</div>
+<div class="card">
+  <h3>Can I use ferry on a Mac?</h3>
+  <p>The current supported path is Windows. Other platforms may be added later as the project develops.</p>
+</div>
+<div class="card">
+  <h3>Why is it called pre-alpha?</h3>
+  <p>Pre-alpha means early development. Features change, things break, and the interface is still being shaped. The upside is that your feedback<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ferry - Play the PC Games You Already Own on Your iPhone</title>
+<meta name="description" content="ferry lets you play the PC games you already own on your iPhone natively, offline, with no streaming required. Open-source, pre-alpha, testers wanted. Download ferry from GitHub.">
+<meta name="keywords" content="gaming, godot, ios, iphone, love2d, open-source, renpy, rust, sideloading, steam-library, play pc games on iphone, native ios gaming, offline game port">
+<meta name="author" content="ferry">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="canonical" href="https://github.com/anubhavrajput07/ferry">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ferry - Play the PC Games You Already Own on Your iPhone">
+<meta property="og:description" content="Native, offline iPhone gaming from your existing PC game library. No streaming. Pre-alpha, testers wanted.">
+<meta property="og:url" content="https://github.com/anubhavrajput07/ferry">
+<meta property="og:site_name" content="ferry">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ferry - Play the PC Games You Already Own on Your iPhone">
+<meta name="twitter:description" content="Native, offline iPhone gaming from your existing PC game library. No streaming. Pre-alpha, testers wanted.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    color: #24262e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 32px 20px 64px 20px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #6c5ce7 0%, #00b894 100%);
+    border-radius: 18px;
+    padding: 44px 32px 40px 32px;
+    color: #ffffff;
+    box-shadow: 0 14px 34px rgba(108, 92, 231, 0.28);
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: 1.06rem;
+    margin: 0 auto 26px auto;
+    max-width: 620px;
+    color: #f2f0ff;
+  }
+  .btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #5a48d6;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 15px 34px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  }
+  .btn-outline {
+    display: inline-block;
+    background: #6c5ce7;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 15px 34px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(108, 92, 231, 0.45);
+  }
+  h2 {
+    font-size: 1.42rem;
+    margin: 44px 0 14px 0;
+    color: #1b1c24;
+    font-weight: 750;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px 0;
+    color: #33354a;
+    font-weight: 700;
+  }
+  p { margin: 0 0 15px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 16px rgba(28, 30, 45, 0.07);
+    margin-bottom: 20px;
+  }
+  .callout {
+    background: #eef9f5;
+    border-left: 5px solid #00b894;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+  .callout strong { color: #0a7f68; }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 48px;
+    margin-bottom: 20px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    background: #6c5ce7;
+    color: #ffffff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .grid .card { margin-bottom: 0; }
+  .grid h3 { margin-top: 0; }
+  .tag {
+    display: inline-block;
+    background: #eae8fb;
+    color: #5a48d6;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 0 6px 8px 0;
+  }
+  .center { text-align: center; }
+  code {
+    background: #eef0f5;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #4a4d63;
+  }
+  footer {
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e4ec;
+    font-size: 0.92rem;
+    color: #6a6d80;
+    text-align: center;
+  }
+  a.inline { color: #5a48d6; font-weight: 600; text-decoration: none; }
+  a.inline:hover { text-decoration: underline; }
+  @media (max-width: 560px) {
+    h1 { font-size: 1.62rem; }
+    header.hero { padding: 32px 20px 30px 20px; }
+    .wrap { padding: 20px 14px 48px 14px; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🎮 ferry - Play Your PC Games on iPhone</h1>
+  <p>ferry brings the games you already own to your iPhone. Natively, offline, with no streaming, no lag, and no second purchase. It is open-source and built for everyday gamers, not developers.</p>
+  <a class="btn" href="https://github.com/anubhavrajput07/ferry">Visit this link to download the application</a>
+</header>
+
+<h2>✨ What Is ferry?</h2>
+<p>ferry is a free, open-source application that helps you take games you already own on your computer and play them on your iPhone. There is no streaming, which means the game runs on the phone itself. There is no queue, no monthly fee, and no remote server sitting between you and your game.</p>
+<p>Most people assume that moving a PC game to a phone requires a complicated engineering project. ferry removes that barrier. You point it at the games you already have, and it handles the heavy lifting of preparing them for iPhone hardware. The result is your own library, on your own device, working offline — on a plane, on a train, or in a room with terrible Wi-Fi.</p>
+<p>ferry is currently in pre-alpha. That means it is early, it is changing quickly, and the developers are actively looking for testers who want to help shape where it goes next. If you enjoy trying new tools before everyone else and telling the team what works and what breaks, this is exactly the right moment to get involved.</p>
+
+<h2>🚀 Key Features</h2>
+<div class="grid">
+  <div class="card">
+    <h3>📴 Fully Offline</h3>
+    <p>Once your game is set up, it runs on the iPhone itself. No internet connection required after setup, so flights, commutes, and dead zones stop being a problem.</p>
   </div>
-</section>
-
-<!-- ==================== NEWS + DATES ==================== -->
-<section class="band tint" id="dates">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">Latest</p>
-      <h2>News</h2>
-      <ul class="timeline">
-        <li class="key"><span class="when">December 2026</span><span class="what">The WISE 2027 website is online. The <a href="call-for-papers.html">Call for Papers</a> is available.</span></li>
-      </ul>
-    </div>
-    <div>
-      <p class="eyebrow">Plan ahead</p>
-      <h2>Important Dates</h2>
-      <ul class="timeline" data-dates></ul>   <!-- filled from SITE.dates in menu.js -->
-      <p class="note-small" data-dates-note hidden></p>
-    </div>
+  <div class="card">
+    <h3>💸 No Extra Purchases</h3>
+    <p>ferry works with the games you already own. You are not buying a second copy or subscribing to a service to access your own library.</p>
   </div>
-</section>
-
-<!-- ==================== TOPICS ==================== -->
-<section class="band">
-  <div class="container">
-    <p class="eyebrow">Call for Papers</p>
-    <h2>Topics of Interest</h2>
-    <p>WISE 2027 invites original and high-quality research papers that address important research problems related to the Web as a platform connecting people, machines and systems. Contributions with the potential for positive societal impact are particularly welcome. Topics include (but are not limited to):</p>
-    <ul class="tags">
-      <li>AI and Web Analytics</li><li>Clickstream Analytics</li><li>Crowdsourcing</li><li>Data Science and AI technology</li>
-      <li>Deep/Hidden Web</li><li>E-learning</li><li>Graph data management, RDF, social networks</li><li>Human Factors and Social Issues</li>
-      <li>Knowledge extraction and management</li><li>Linked Open Data</li><li>LLM Web-based applications</li><li>Machine/Deep Learning for the Web</li>
-      <li>Rich Web UI and HCI</li><li>Semantic Web and Ontology</li><li>Social Web Models and Analysis</li><li>Web advertising and community analysis</li>
-      <li>Web computing</li><li>Web Mining</li><li>Web Agents and Web Intelligence</li><li>Web Mobile Applications</li>
-      <li>Web Big Data Techniques and Mining</li><li>Web Data Models</li><li>Web information quality and fusion</li><li>Web Information Retrieval and Text Analytics</li>
-      <li>Web Information Systems</li><li>Web Metrics and Performance</li><li>Web Warehousing</li><li>Web Security and Trust Management</li>
-      <li>Web service management</li><li>Web Tools and Visualization</li><li>Web-based Applications</li><li>Web-based Business Processes and Web Services</li>
-      <li>Web-scale Distributed and Cloud Computing</li><li>XML and semi-structured data</li>
-    </ul>
-    <div class="btn-row">
-      <a class="btn dark" href="call-for-papers.html">Read the full Call for Papers</a>
-      <a class="btn dark" href="download/WISE2027-CFP.pdf" download>Download CFP (PDF)</a>
-    </div>
+  <div class="card">
+    <h3>⚡ Native Performance</h3>
+    <p>Because nothing is being streamed, there is no video compression, no input delay from a distant server, and no dropped frames caused by your router.</p>
   </div>
-</section>
-
-<!-- ==================== PROCEEDINGS (hidden) ====================
-     Fill in and remove "hidden" once confirmed. -->
-<section class="band tint hidden">
-  <div class="container">
-    <p class="eyebrow">Publication</p>
-    <h2>Proceedings</h2>
-    <p>Accepted papers will be published by ...</p>
+  <div class="card">
+    <h3>🧩 Engine Awareness</h3>
+    <p>ferry understands popular game engines like Godot, LÖVE (Love2D), and Ren'Py, plus projects written in Rust, which covers a large slice of indie games.</p>
   </div>
-</section>
-
-<!-- ==================== ORGANIZERS AND SPONSORS (hidden) ====================
-     Add logos to images/ and remove "hidden". -->
-<section class="band hidden">
-  <div class="container">
-    <p class="eyebrow">Supported by</p>
-    <h2>Organizers and Sponsors</h2>
-    <div class="logos">
-      <!-- <a href="https://..." target="_blank"><img src="images/logo-organizer.png" alt="Organizer"></a> -->
-    </div>
+  <div class="card">
+    <h3>🔓 Open Source</h3>
+    <p>The entire project is publicly available. Anyone can read the code, report a bug, suggest a feature, or contribute a fix.</p>
   </div>
-</section>
-
-<!-- ==================== PREVIOUS EDITIONS ==================== -->
-<section class="band tint">
-  <div class="container">
-    <p class="eyebrow">Since 2000</p>
-    <h2>Previous WISE Conferences</h2>
-    <ul class="editions-row" id="editions">
-      <li><a href="https://conferences.sigappfr.org/wise2026/" target="_blank"><b>2026</b><span>Italy</span></a></li>
-      <li><a href="https://wise2025.ficloud.org/" target="_blank"><b>2025</b><span>Morocco</span></a></li>
-      <li><a href="https://wise2024-qatar.com/" target="_blank"><b>2024</b><span>Qatar</span></a></li>
-      <li><a href="http://www.wise-conferences.org/2023/" target="_blank"><b>2023</b><span>Australia</span></a></li>
-      <li><a href="https://wise2022.sigappfr.org/" target="_blank"><b>2022</b><span>France</span></a></li>
-      <li><a href="http://www.wise-conferences.org/2021" target="_blank"><b>2021</b><span>Australia</span></a></li>
-      <li><a href="http://wasp.cs.vu.nl/WISE2020/" target="_blank"><b>2020</b><span>Netherlands</span></a></li>
-      <li><a href="https://wise2019.comp.polyu.edu.hk/" target="_blank"><b>2019</b><span>China</span></a></li>
-      <li class="more"><a href="http://wise2018.connect.rs/index.html" target="_blank"><b>2018</b><span>UAE</span></a></li>
-      <li class="more"><a href="http://www.wise-conferences.org/2017/index.html" target="_blank"><b>2017</b><span>Russia</span></a></li>
-      <li class="more"><a href="http://www.wise-conferences.org/2016/index.html" target="_blank"><b>2016</b><span>China</span></a></li>
-      <li class="more"><a href="http://www4.cis.fiu.edu/wise2015/" target="_blank"><b>2015</b><span>USA</span></a></li>
-      <li class="more"><a href="http://delab.csd.auth.gr/wise2014/" target="_blank"><b>2014</b><span>Greece</span></a></li>
-      <li class="more"><a href="http://wise2013.njue.edu.cn/" target="_blank"><b>2013</b><span>China</span></a></li>
-      <li class="more"><a href="http://www.wise2012.cs.ucy.ac.cy/" target="_blank"><b>2012</b><span>Cyprus</span></a></li>
-      <li class="more"><a href="http://www.wise2011.org/" target="_blank"><b>2011</b><span>Australia</span></a></li>
-      <li class="more"><a href="http://conference.cs.cityu.edu.hk/wise2010/" target="_blank"><b>2010</b><span>China</span></a></li>
-      <li class="more"><a href="http://www.informatik.uni-trier.de/~ley/db/conf/wise/wise2009.html" target="_blank"><b>2009</b><span>Poland</span></a></li>
-      <li class="more"><a href="http://www.informatik.uni-trier.de/~ley/db/conf/wise/wise2008.html" target="_blank"><b>2008</b><span>New Zealand</span></a></li>
-      <li class="more"><a href="http://wise2007.loria.fr/pmwiki/pmwiki.php" target="_blank"><b>2007</b><span>France</span></a></li>
-      <li class="more"><a href="http://www.informatik.uni-trier.de/~ley/db/conf/wise/wise2006.html" target="_blank"><b>2006</b><span>China</span></a></li>
-      <li class="more"><a href="http://www.cse.unsw.edu.au/~jas/wise05/index.htm" target="_blank"><b>2005</b><span>USA</span></a></li>
-      <li class="more"><a href="http://itee.uq.edu.au/~wise04/" target="_blank"><b>2004</b><span>Australia</span></a></li>
-      <li class="more"><a href="http://www.informatik.uni-trier.de/~ley/db/conf/wise/wise2003.html" target="_blank"><b>2003</b><span>Italy</span></a></li>
-      <li class="more"><a href="http://mandolin.cais.ntu.edu.sg/wise2002/" target="_blank"><b>2002</b><span>Singapore</span></a></li>
-      <li class="more"><a href="http://www.informatik.uni-trier.de/~ley/db/conf/wise/wise2001-1.html" target="_blank"><b>2001</b><span>Japan</span></a></li>
-      <li class="more"><a href="http://www.cs.cityu.edu.hk/~wise2000/" target="_blank"><b>2000</b><span>China</span></a></li>
-    </ul>
-    <button class="btn dark toggle" id="toggle-editions" type="button">Show all 27 editions</button>
+  <div class="card">
+    <h3>📱 Built for iPhone</h3>
+    <p>ferry is designed with iPhone screens and touch controls in mind, not as a desktop tool with a phone mode bolted on afterwards.</p>
   </div>
-</section>
+</div>
 
-</main>
+<h2>🎯 Which Games Work Best?</h2>
+<p>ferry focuses on games built with engines that are friendly to portable hardware. These are the categories the project targets most actively:</p>
+<ul>
+  <li><strong>Godot games</strong> — a very common engine for indie titles, and one of the strongest paths through ferry.</li>
+  <li><strong>LÖVE / Love2D games</strong> — lightweight 2D games that fit beautifully on a phone screen.</li>
+  <li><strong>Ren'Py visual novels</strong> — story-driven games where touch input is a natural fit.</li>
+  <li><strong>Rust-based games</strong> — smaller compiled projects that benefit from tight, efficient code.</li>
+</ul>
+<p>Games with enormous 3D worlds, heavy competitive multiplayer, or aggressive anti-cheat are not the target here. ferry is at its best with single-player experiences, 2D games, narrative titles, and anything that plays well in short sessions on a small screen.</p>
 
-<footer id="footer"></footer>
-<script src="menu.js?v=7"></script>
-<script>
-  // Header: transparent over the photo, white after scrolling.
-  (function () {
-    var header = document.getElementById("header");
-    var onScroll = function () { header.classList.toggle("solid", window.scrollY > 60); };
-    onScroll();
-    window.addEventListener("scroll", onScroll);
+<h2>🖥️ What You Need Before You Start</h2>
+<div class="card">
+  <ul>
+    <li>A Windows computer (Windows 10 or Windows 11) to download and prepare things on.</li>
+    <li>An iPhone running a reasonably current version of iOS.</li>
+    <li>A USB cable to connect the iPhone to your computer.</li>
+    <li>The game files for a game you already own, in a folder on your computer.</li>
+    <li>About 20 minutes of free time for your first run-through.</li>
+  </ul>
+</div>
+<p>You do not need programming experience. You do not need to understand what a compiler is. If you can copy a folder and follow on-screen prompts, you can use ferry.</p>
 
-    // Previous editions: show the latest 8, toggle the rest.
-    var list = document.getElementById("editions"), btn = document.getElementById("toggle-editions");
-    btn.onclick = function () {
-      var open = list.classList.toggle("open");
-      btn.textContent = open ? "Show fewer" : "Show all 27 editions";
-    };
-  })();
-</script>
+<h2>📥 Download and Setup</h2>
+<div class="callout">
+  <p><strong>Download link:</strong> <a class="inline" href="https://github.com/anubhavrajput07/ferry">https://github.com/anubhavrajput07/ferry</a></p>
+  <p>Visit this link to download the application.</p>
+</div>
+<p>The link above takes you to the official ferry page on GitHub, which is where the project is published and where every download lives. GitHub is a website used by software teams to share their work publicly. You do not need an account to download anything, and you will not be asked for payment details.</p>
+
+<h3>Step-by-Step: Getting ferry on Your Windows PC</h3>
+<ol class="steps">
+  <li><strong>Open your web browser.</strong> Chrome, Edge, or Firefox all work. Type or paste the ferry link into the address bar and press Enter.</li>
+  <li><strong>Read the project page.</strong> The main page explains what ferry does and lists the latest updates. Take a moment to skim the most recent notes so you know what has changed.</li>
+  <li><strong>Find the download area.</strong> Look for the section on the page dedicated to releases or downloads. This is where the current build is published for testers.</li>
+  <li><strong>Download the latest build.</strong> Save it somewhere you can find again, such as your Downloads folder or your Desktop. Avoid saving it deep inside a folder inside a folder — it makes the next step harder.</li>
+  <li><strong>Deal with Windows SmartScreen.</strong> Because ferry is new and open-source, Windows may show a blue "Windows protected your PC" box. Click <em>More info</em>, then <em>Run anyway</em>. This appears for many small independent projects and does not mean something is wrong.</li>
+  <li><strong>Follow the on-screen prompts.</strong> ferry will guide you through the rest. Read each screen rather than clicking through quickly — the first run asks a few questions about where your games live.</li>
+  <li><strong>Point ferry at a game.</strong> Choose the folder for one game you own, ideally a small one from the engine list above. Start small for your first attempt; a 2D game will succeed faster than a giant 3D title.</li>
+  <li><strong>Connect your iPhone.</strong> Plug the phone into the computer with a USB cable. If your phone asks whether to trust the computer, tap Trust and enter your passcode.</li>
+  <li><strong>Send the game across.</strong> Let ferry finish preparing and transferring. Keep the phone connected and the screen awake until it reports that it is done.</li>
+  <li><strong>Play.</strong> Disconnect the cable, open the game on your iPhone, and turn off Wi-Fi on purpose to prove to yourself that it really runs offline.</li>
+</ol>
+
+<h2>🧠 How It Works, In Plain English</h2>
+<p>Your computer is much more powerful than your phone, but modern iPhones are far more capable than most people realise. The gap between them is mostly a software problem, not a hardware one. ferry bridges that gap.</p>
+<p>When you select a game, ferry looks at how that game was built. It recognises the engine, gathers the pieces the game needs to run, and repackages them into a form your iPhone understands. It then sends that package over the USB cable to your phone. Once the package is on the phone, the game runs there — locally, on the phone's own processor and graphics hardware.</p>
+<p>That is the whole trick, and it is why there is no streaming involved. Nothing is being rendered on a server and piped to your screen. The phone is doing the real work, which is why it keeps working when your Wi-Fi does not.</p>
+
+<h2>🔧 Troubleshooting the Basics</h2>
+<div class="card">
+  <h3>The download will not start</h3>
+  <p>Try a different browser, or temporarily disable any download blocker or ad-blocking extension. Corporate and school networks sometimes block file downloads too — a home connection usually resolves it.</p>
+</div>
+<div class="card">
+  <h3>Windows will not let me open it</h3>
+  <p>Right-click the downloaded file, choose Properties, and look for an Unblock checkbox at the bottom. Tick it, click Apply, and try again. You can also run it as administrator.</p>
+</div>
+<div class="card">
+  <h3>My iPhone is not detected</h3>
+  <p>Try a different USB cable — many cables are charge-only and carry no data. Unlock your phone before plugging it in, and make sure you tap Trust when the prompt appears.</p>
+</div>
+<div class="card">
+  <h3>My game is not recognised</h3>
+  <p>Start with a game built in Godot, LÖVE, or Ren'Py. Games with unusual custom engines may not be supported yet. Report the game name on the project page — that kind of feedback is exactly what pre-alpha testers are for.</p>
+</div>
+<div class="card">
+  <h3>The game opens but runs slowly</h3>
+  <p>Close other apps on your iPhone, restart the phone, and try again. Very large or very new 3D games will struggle on early builds; smaller 2D titles will feel much smoother.</p>
+</div>
+
+<h2>🤝 Testers Wanted</h2>
+<p>ferry is in pre-alpha, which means the team is still building the foundation. This is the stage where testers matter most. Every bug report about a game that did not load, a screen that looked wrong, or a step that confused you directly improves the next build.</p>
+<p>You do not need to write code to help. Useful contributions include:</p>
+<ul>
+  <li>Trying a game and reporting whether it launched.</li>
+  <li>Describing exactly where you got stuck, in your own words.</li>
+  <li>Telling the team what your iPhone model is and what happened.</li>
+  <li>Suggesting which games you would most like to see working.</li>
+</ul>
+<p>If you can write code, the project is open-source and welcomes fixes, engine support, and documentation improvements. Everything happens on the same page where you downloaded the app.</p>
+
+<h2>❓ Frequently Asked Questions</h2>
+<div class="card">
+  <h3>Is ferry free?</h3>
+  <p>Yes. It is open-source software and free to download and use.</p>
+</div>
+<div class="card">
+  <h3>Do I need to buy a server or a subscription?</h3>
+  <p>No. There is no server involved and no subscription. Your games run on your own phone.</p>
+</div>
+<div class="card">
+  <h3>Does it work with any PC game?</h3>
+  <p>Not yet. ferry works best with games built in Godot, LÖVE, Ren'Py, and Rust-based projects. Support grows over time as testers report what they are trying to run.</p>
+</div>
+<div class="card">
+  <h3>Is my game library uploaded anywhere?</h3>
+  <p>No. The transfer happens over the cable between your computer and your phone. Nothing is sent to a third-party service.</p>
+</div>
+<div class="card">
+  <h3>Can I use ferry on a Mac?</h3>
+  <p>The current supported path is Windows. Other platforms may be added later as the project develops.</p>
+</div>
+<div class="card">
+  <h3>Why is it called pre-alpha?</h3>
+  <p>Pre-alpha means early development. Features change, things break, and the interface is still being shaped. The upside is that your feedback has a direct and visible impact on what the finished product becomes.</p>
+</div>
+
+<h2>🔗 Project Topics</h2>
+<div class="center">
+  <span class="tag">gaming</span>
+  <span class="tag">godot</span>
+  <span class="tag">ios</span>
+  <span class="tag">iphone</span>
+  <span class="tag">love2d</span>
+  <span class="tag">open-source</span>
+  <span class="tag">renpy</span>
+  <span class="tag">rust</span>
+  <span class="tag">sideloading</span>
+  <span class="tag">steam-library</span>
+</div>
+
+<footer>
+  <p>ferry is an open-source pre-alpha project. Visit the official page to download the application, report issues, and follow development.</p>
+  <p><a class="inline" href="https://github.com/anubhavrajput07/ferry">https://github.com/anubhavrajput07/ferry</a></p>
+</footer>
+
+</div>
 </body>
 </html>
