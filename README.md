@@ -15,6 +15,7 @@ COCOON 2027 site and hosted on GitHub Pages. No build step: open `index.html` in
 | `committees.html` | Organising Committee |
 | `menu.js` | Menu, footer, contact e-mail and countdown, shared by all pages |
 | `style.css` | Shared styles (colours at the top) |
+| `home.css` | Extra styles for the home page only |
 | `_template.html` | Starting point for a new page (not published) |
 | `images/`, `fonts/` | Banner, favicon, Lato font (SIL OFL) |
 
@@ -22,8 +23,9 @@ COCOON 2027 site and hosted on GitHub Pages. No build step: open `index.html` in
 
 - **Show or hide a page in the menu:** set `show: true` / `false` in `menu.js`.
 - **Show or hide any block:** add or remove the class `hidden`.
-- **News:** add a new `<li>` at the top of the News list in `index.html`.
-- **Important dates:** update both `index.html` (sidebar) and `call-for-papers.html`.
+- **News:** add a new `<li>` at the top of the News timeline in `index.html`.
+- **Important dates:** update both `index.html` and `call-for-papers.html`; also the "Paper Submission" card at the top of `index.html`.
+- **After changing CSS/JS:** raise the `?v=` number in the `<link>`/`<script>` tags so browsers load the new version.
 - **Contact e-mail:** set `SITE.email` in `menu.js` and the Contact box in `index.html`.
 - **Committee member:** add `<li><span class="name">Name</span><span class="aff">Affiliation, Country</span></li>` in `committees.html`.
 - **Add a page:** copy `_template.html`, then add it to `menu.js`.

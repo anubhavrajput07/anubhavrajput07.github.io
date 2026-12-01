@@ -4,43 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WISE 2027 | Call for Papers</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
 <header id="header"></header>   <!-- menu comes from menu.js -->
 
-<div class="banner">
-  <h1>Call for Papers</h1>
+<div class="page-hero">
+  <div class="container">
+    <p class="eyebrow">WISE 2027 &middot; Authors</p>
+    <h1>Call for Papers</h1>
+    <p class="lead">1&ndash;5 November 2027 &middot; Hangzhou, China</p>
+  </div>
 </div>
 
-<main class="page">
+<main class="with-toc">
 
-  <div class="page-body">
+  <!-- Contents list: one link per <section id="...">. The current section is highlighted by the script at the bottom. -->
+  <nav class="toc">
+    <p>On this page</p>
+    <a href="#overview">Overview</a>
+    <a href="#dates">Important Dates</a>
+    <a href="#topics">Topics of Interest</a>
+    <a href="#policies">Policies</a>
+    <!-- <a href="#submission">Paper Submission</a> -->
+  </nav>
 
-    <section class="section">
+  <div>
+
+    <section id="overview">
       <h2>WISE 2027 Call for Research Papers</h2>
       <p>WISE 2027 invites original and high-quality research papers that address important research problems related to the Web as a platform connecting people, machines and systems. Contributions with the potential for positive societal impact are particularly welcome.</p>
     </section>
 
-    <!-- Same dates as on index.html (sidebar) — update both.
-         Extended deadline:  Paper submission deadline: <del>1 March 2027</del> <strong>8 March 2027</strong> -->
-    <section class="section">
+    <!-- Same dates as on index.html — update both.
+         Extended deadline: <span class="when"><del>1 March 2027</del> 8 March 2027</span>
+         class="key" gives the item an apricot dot. -->
+    <section id="dates">
       <h2>Important Dates</h2>
-      <ul>
-        <li>Abstract submission deadline: <strong>To be announced</strong></li>
-        <li>Paper submission deadline: <strong>To be announced</strong></li>
-        <li>Notification of acceptance: <strong>To be announced</strong></li>
-        <li>Camera-ready version: <strong>To be announced</strong></li>
-        <li>Conference: <strong>1&ndash;5 November 2027</strong></li>
+      <ul class="timeline">
+        <li><span class="when">To be announced</span><span class="what">Abstract submission deadline</span></li>
+        <li><span class="when">To be announced</span><span class="what">Paper submission deadline</span></li>
+        <li><span class="when">To be announced</span><span class="what">Notification of acceptance</span></li>
+        <li><span class="when">To be announced</span><span class="what">Camera-ready version</span></li>
+        <li class="key"><span class="when">1&ndash;5 November 2027</span><span class="what">Conference in Hangzhou</span></li>
       </ul>
     </section>
 
-    <section class="section">
+    <section id="topics">
       <h2>Topics of Interest</h2>
       <p>The topics of interest include (but are not limited to):</p>
-      <ul class="two-col">
+      <ul class="tags">
         <li>AI and Web Analytics</li>
         <li>Clickstream Analytics</li>
         <li>Crowdsourcing</li>
@@ -78,57 +93,64 @@
       </ul>
     </section>
 
-    <section class="section">
+    <section id="policies">
       <h2>Policies</h2>
-
-      <div class="policy">
-        <h3>Dual Submission</h3>
-        <p>Papers that are identical or substantially similar to papers that have already been published, accepted for publication, or submitted in parallel to other conferences or journals are not appropriate for WISE 2027. Such submissions violate the dual submission policy, and the organisers have the right to reject them or to remove them from the proceedings.</p>
-      </div>
-
-      <div class="policy">
-        <h3>Changes of Title / Abstract / Authorship</h3>
-        <p>A full title and a complete abstract must be provided by the abstract submission deadline. Titles must not be modified after the abstract submission deadline, and abstracts must not be modified by more than 50% after that deadline. Submissions that violate these rules may be deleted after the paper submission deadline without being reviewed. The author list at the paper submission deadline is final, and no changes to authorship are permitted for accepted papers.</p>
-      </div>
-
-      <div class="policy">
-        <h3>Double-Blind Review</h3>
-        <p>All submitted papers must be anonymous: authors and reviewers do not know each other's identities. Submissions must not contain any author information, and citations or related-work discussions must not reveal the authors' identity.</p>
-      </div>
-
-      <div class="policy">
-        <h3>Reviewing Criteria</h3>
-        <p>Accepted papers must contain significant novel results, which may be theoretical or empirical. Results will be judged on how objectively they are established and/or on their potential scientific and technological impact. The reproducibility of results and the easy availability of code will be taken into account in the decision-making process.</p>
-      </div>
-
-      <div class="policy">
-        <h3>Requirements</h3>
-        <p>Contributions must be original and must not be published or intended for publication elsewhere during the review period. Papers are invited from authors interested in the topics of the conference, and applied contributions from industry and commerce are welcome. Each accepted paper must be presented by one of its authors, who must register for the conference and pay the registration fee. Only personally presented papers can be nominated for the Best Paper competition or considered for extended publication in journal special issues.</p>
-      </div>
-
-      <div class="policy">
-        <h3>Plagiarism and Self-Plagiarism</h3>
-        <p>Authors should avoid plagiarism and self-plagiarism. Program Committee members will pay special attention to these issues during the review process.</p>
+      <div class="policy-grid">
+        <div class="policy-card">
+          <h3>Dual Submission</h3>
+          <p>Papers that are identical or substantially similar to papers that have already been published, accepted for publication, or submitted in parallel to other conferences or journals are not appropriate for WISE 2027. Such submissions violate the dual submission policy, and the organisers have the right to reject them or to remove them from the proceedings.</p>
+        </div>
+        <div class="policy-card">
+          <h3>Changes of Title / Abstract / Authorship</h3>
+          <p>A full title and a complete abstract must be provided by the abstract submission deadline. Titles must not be modified after the abstract submission deadline, and abstracts must not be modified by more than 50% after that deadline. Submissions that violate these rules may be deleted after the paper submission deadline without being reviewed. The author list at the paper submission deadline is final, and no changes to authorship are permitted for accepted papers.</p>
+        </div>
+        <div class="policy-card">
+          <h3>Double-Blind Review</h3>
+          <p>All submitted papers must be anonymous: authors and reviewers do not know each other's identities. Submissions must not contain any author information, and citations or related-work discussions must not reveal the authors' identity.</p>
+        </div>
+        <div class="policy-card">
+          <h3>Reviewing Criteria</h3>
+          <p>Accepted papers must contain significant novel results, which may be theoretical or empirical. Results will be judged on how objectively they are established and/or on their potential scientific and technological impact. The reproducibility of results and the easy availability of code will be taken into account in the decision-making process.</p>
+        </div>
+        <div class="policy-card">
+          <h3>Requirements</h3>
+          <p>Contributions must be original and must not be published or intended for publication elsewhere during the review period. Papers are invited from authors interested in the topics of the conference, and applied contributions from industry and commerce are welcome. Each accepted paper must be presented by one of its authors, who must register for the conference and pay the registration fee. Only personally presented papers can be nominated for the Best Paper competition or considered for extended publication in journal special issues.</p>
+        </div>
+        <div class="policy-card">
+          <h3>Plagiarism and Self-Plagiarism</h3>
+          <p>Authors should avoid plagiarism and self-plagiarism. Program Committee members will pay special attention to these issues during the review process.</p>
+        </div>
       </div>
     </section>
 
-    <!-- PAPER SUBMISSION: fill in (system, page limit, format, link) and remove "hidden". -->
-    <section class="section hidden">
+    <!-- PAPER SUBMISSION: fill in (system, page limit, format, link), remove "hidden",
+         and un-comment its link in the contents list above. -->
+    <section id="submission" class="hidden">
       <h2>Paper Submission</h2>
       <p>...</p>
       <p><strong>Submission link:</strong> <a href="https://..." target="_blank">https://...</a></p>
-    </section>
-
-    <!-- PROCEEDINGS: fill in and remove "hidden". -->
-    <section class="section hidden">
-      <h2>Proceedings</h2>
-      <p>...</p>
     </section>
 
   </div>
 </main>
 
 <footer id="footer"></footer>
-<script src="menu.js?v=3"></script>
+<script src="menu.js?v=5"></script>
+<script>
+  // Highlight the contents-list link of the section being read.
+  (function () {
+    var links = document.querySelectorAll(".toc a");
+    var update = function () {
+      var current = links[0];
+      links.forEach(function (a) {
+        var s = document.querySelector(a.getAttribute("href"));
+        if (s && s.getBoundingClientRect().top < 160) current = a;
+      });
+      links.forEach(function (a) { a.classList.toggle("active", a === current); });
+    };
+    update();
+    window.addEventListener("scroll", update);
+  })();
+</script>
 </body>
 </html>

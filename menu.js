@@ -20,7 +20,7 @@ var MENU = [
   //   { label: "Registration", url: "registration.html", show: false }
   // ]},
 
-  { label: "Organization", items: [
+  { label: "Organisation", items: [
     { label: "Organising Committee",  url: "committees.html",       show: true  }
   ]}
 ];

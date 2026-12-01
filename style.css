@@ -404,3 +404,126 @@ tr.current td { background: #e7eef6; font-weight: 700; }
   .roles { grid-template-columns: 1fr; }
   .editions { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* =====================================================================
+   Inner pages (new layout): photo header with left-aligned title,
+   contents list on the left (Call for Papers), card grids.
+   ===================================================================== */
+
+.page-hero {
+  position: relative;
+  padding: 3.6rem 0 3.2rem;
+  color: #fff;
+  background: #3d5a75 url("images/banner.jpg") 78% 62% / cover no-repeat;
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 35, 55, 0.66) 0%, rgba(20, 35, 55, 0.38) 60%, rgba(20, 35, 55, 0.12) 100%);
+}
+.page-hero .container { position: relative; }
+.page-hero .eyebrow { color: #f3d2b0; }
+.page-hero h1 { margin: 0; font-size: 2.5rem; line-height: 1.2; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+.page-hero .lead { max-width: 640px; margin: 0.8rem 0 0; font-size: 1.1rem; text-align: left; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4); }
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+/* Page with a contents list on the left */
+.with-toc {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 3.5rem;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 3.5rem 24px 4rem;
+}
+.toc { position: sticky; top: 100px; align-self: start; }
+.toc p { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.toc a { display: block; padding: 0.45rem 0.9rem; border-left: 2px solid var(--line); font-size: 0.95rem; color: var(--muted); }
+.toc a:hover { color: var(--accent); text-decoration: none; }
+.toc a.active { border-left-color: var(--warm-line); color: var(--primary); font-weight: 700; }
+.with-toc section { margin-bottom: 3.2rem; scroll-margin-top: 100px; }
+.with-toc section:last-child { margin-bottom: 0; }
+
+/* Topic tags (also used on the home page) */
+.tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.tags li {
+  margin: 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #cfdceb;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+
+/* Timeline (also used on the home page) */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { position: relative; margin: 0; padding: 0 0 1.3rem 1.6rem; border-left: 2px solid var(--line); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--sky);
+}
+.timeline li.key::before { background: var(--warm-line); border-color: var(--warm-line); }
+.timeline .when { display: block; font-weight: 700; color: var(--primary); }
+.timeline .what { display: block; color: var(--text); }
+
+/* Policy cards */
+.policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
+.policy-card { padding: 1.3rem 1.4rem; background: var(--gray); border-top: 3px solid var(--sky); }
+.policy-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.policy-card p { margin: 0; font-size: 0.95rem; text-align: left; }
+
+/* Committee: groups of role cards */
+.committee { max-width: var(--width); margin: 0 auto; padding: 3.5rem 24px 4rem; }
+.committee-group { margin-bottom: 3rem; }
+.committee-group:last-child { margin-bottom: 0; }
+.committee .roles { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 1000px) {
+  .committee .roles { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .with-toc { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
+  .toc {
+    position: sticky;
+    top: 60px;
+    z-index: 10;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 0.6rem 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc p { display: none; }
+  .toc a { flex: none; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; }
+  .toc a.active { border-color: var(--warm-line); }
+  .with-toc section { scroll-margin-top: 120px; }
+  .policy-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .page-hero { padding: 2.6rem 0 2.4rem; }
+  .page-hero h1 { font-size: 1.8rem; }
+  .with-toc, .committee { padding-left: 16px; padding-right: 16px; }
+  .committee .roles { grid-template-columns: 1fr; }
+  p { text-align: left; }
+}
