@@ -3,7 +3,8 @@
 
    Based on the COCOON 2027 site (title + dropdown menu, banner,
    main column + sidebar, alternating grey blocks, Lato font),
-   with a deep West Lake teal as the main colour.
+   with colours taken from the West Lake banner photo
+   (dusk navy and blue, sunset amber).
 
    Colours are set once in :root below.
    The Lato font files are in fonts/ (no Google Fonts needed).
@@ -14,12 +15,14 @@
 @font-face { font-family: "Lato"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/lato-700-normal.woff2") format("woff2"); }
 
 :root {
-  --primary: #0e4d5a;   /* deep West Lake teal: headings, footer      */
-  --accent:  #0082c8;   /* WISE blue: links, "2027", menu hover       */
+  --primary: #1c3349;   /* dusk navy (from the banner photo): headings, footer */
+  --accent:  #2b6390;   /* dusk blue: links, menu hover                        */
+  --warm:    #c8742a;   /* sunset amber: "2027", underlines, highlights        */
+  --warm-light: #f0c08f; /* sunset amber on dark backgrounds                   */
   --text:    #222;
   --muted:   #5f6673;
-  --gray:    #f5f5f5;   /* background of .gray blocks                  */
-  --line:    #dde1e7;
+  --gray:    #f3f5f8;   /* misty blue-grey: background of .gray blocks */
+  --line:    #dde3ea;
   --width:   1200px;    /* page width                                  */
 }
 
@@ -62,7 +65,7 @@ sup { line-height: 0; font-size: 0.6em; }
 
 .title { font-size: 1.9rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
 .title a { color: #000; text-decoration: none; }
-.title span { color: var(--accent); }
+.title span { color: var(--warm); }
 
 .topnav { display: flex; align-items: center; }
 .dropdown { position: relative; }
@@ -83,8 +86,8 @@ sup { line-height: 0; font-size: 0.6em; }
 }
 .dropbtn:hover,
 .dropdown:hover .dropbtn,
-.dropdown:focus-within .dropbtn { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
-.dropbtn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.dropdown:focus-within .dropbtn { color: var(--accent); border-bottom-color: var(--warm); text-decoration: none; }
+.dropbtn.active { color: var(--primary); border-bottom-color: var(--warm); }
 
 .arrow {
   display: inline-block;
@@ -104,7 +107,7 @@ sup { line-height: 0; font-size: 0.6em; }
   min-width: 230px;
   padding: 0.4rem 0;
   background: #fff;
-  border-top: 3px solid var(--accent);
+  border-top: 3px solid var(--warm);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 .dropdown:hover .dropdown-content,
@@ -129,13 +132,13 @@ sup { line-height: 0; font-size: 0.6em; }
   padding: 2.5rem 1.5rem;
   text-align: center;
   color: #fff;
-  background: #0e4d5a url("images/banner.jpg") center 58% / cover no-repeat;   /* inner pages: show the horizon */
+  background: #1c3349 url("images/banner.jpg") center 58% / cover no-repeat;   /* inner pages: show the horizon */
 }
 .banner::before {                 /* dark layer so white text is readable */
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(6, 38, 46, 0.38);
+  background: rgba(14, 24, 38, 0.38);
 }
 .banner > * { position: relative; }
 .banner h1, .banner p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
@@ -145,7 +148,7 @@ sup { line-height: 0; font-size: 0.6em; }
 .banner.big { min-height: 480px; background-position: center 45%; }
 .banner.big .kicker { margin: 0 0 0.6rem; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.2em; }
 .banner.big h1 { max-width: 900px; font-size: 3rem; line-height: 1.2; letter-spacing: 0; text-transform: none; }
-.banner .divider { width: 90px; height: 3px; margin: 1.6rem auto; background: #fff; border: 0; }
+.banner .divider { width: 90px; height: 3px; margin: 1.6rem auto; background: var(--warm-light); border: 0; }
 .banner .when { margin: 0; font-size: 1.5rem; }
 .banner .btn { margin-top: 1.8rem; }
 
@@ -159,7 +162,7 @@ sup { line-height: 0; font-size: 0.6em; }
   text-transform: uppercase;
   color: #fff;
 }
-.btn:hover { background: rgba(255, 255, 255, 0.15); text-decoration: none; }
+.btn:hover { background: var(--warm); border-color: var(--warm); text-decoration: none; }
 .btn.dark { border-color: var(--primary); color: var(--primary); }
 .btn.dark:hover { background: var(--primary); color: #fff; }
 
@@ -174,7 +177,7 @@ sup { line-height: 0; font-size: 0.6em; }
 .content.gray { background: var(--gray); }
 
 h2 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.3; color: var(--primary); }
-h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 0.5rem; background: var(--accent); }
+h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 0.5rem; background: var(--warm); }
 h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; color: var(--primary); }
 p { margin: 0 0 0.9rem; }
 p { text-align: justify; }                          /* justified paragraphs (两端对齐) */
@@ -211,7 +214,7 @@ li { margin: 0.2rem 0; }
 .cd-unit {
   padding: 0.6rem 0.2rem 0.5rem;
   background: var(--primary);
-  color: #cde3e7;
+  color: #c9d6e4;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -231,7 +234,7 @@ li { margin: 0.2rem 0; }
   height: 58px;
   margin: -29px 0 0 -29px;
   border-radius: 50%;
-  background: rgba(6, 38, 46, 0.8);
+  background: rgba(14, 24, 38, 0.8);
   transition: background 0.2s;
 }
 .video .play::after {
@@ -277,7 +280,7 @@ table { width: 100%; margin: 0.6rem 0 1.2rem; border-collapse: collapse; font-si
 th { padding: 0.6rem 0.8rem; background: var(--primary); color: #fff; text-align: left; }
 td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:nth-child(even) td { background: #fafbfc; }
-tr.current td { background: #e6f2f4; font-weight: 700; }
+tr.current td { background: #e7eef6; font-weight: 700; }
 
 /* Invited speakers */
 .speaker { display: flex; gap: 1.6rem; margin-bottom: 2rem; }
@@ -298,17 +301,17 @@ tr.current td { background: #e6f2f4; font-weight: 700; }
 
 /* ---------- Footer (generated by menu.js) ---------- */
 
-#footer { margin-top: 1rem; background: var(--primary); color: #d3e2e5; font-size: 0.9rem; }
+#footer { margin-top: 1rem; background: var(--primary); color: #d5dfe9; font-size: 0.9rem; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding-top: 2.6rem; padding-bottom: 2rem; }
-#footer h4 { margin: 0 0 0.7rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+#footer h4 { margin: 0 0 0.7rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--warm-light); }
 #footer ul { list-style: none; padding: 0; margin: 0; }
 #footer li { margin: 0.25rem 0; }
 #footer a { color: #fff; }
 #footer .footer-name { margin-bottom: 0.4rem; font-size: 1.25rem; font-weight: 700; color: #fff; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.5rem; padding: 1rem 0 1.3rem; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.8rem; color: #a9c6cc; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.5rem; padding: 1rem 0 1.3rem; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.8rem; color: #a9b8c8; }
 
 
-.footer-bottom a { color: #cfe3e6; }
+.footer-bottom a { color: var(--warm-light); }
 
 /* ---------- Narrow screens ---------- */
 
@@ -379,7 +382,7 @@ tr.current td { background: #e6f2f4; font-weight: 700; }
 
 /* Committee: one card per role */
 .roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-.role { padding: 1.1rem 1.3rem; background: var(--gray); border-left: 3px solid var(--primary); }
+.role { padding: 1.1rem 1.3rem; background: var(--gray); border-left: 3px solid var(--warm); }
 .role h3 { margin: 0 0 0.5rem; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .role ul { list-style: none; padding: 0; margin: 0; }
 .role li { margin: 0 0 0.45rem; }
